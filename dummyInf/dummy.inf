@@ -1,0 +1,33 @@
+[Version]
+Signature="$Windows NT$"
+Class=DummyClass
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+DriverVer=01/01/2025,1.0.0.0
+
+[Manufacturer]
+%ManufacturerName%=DeviceList,NTamd64
+
+[DeviceList.NTamd64]
+%DeviceName%=Install_Section, ROOT\DUMMYDEVICE
+
+[Install_Section]
+CopyFiles=DummyCopy
+
+[Install_Section.Services]
+AddService=DummyService,0x00000002,Service_Inst
+
+[DummyCopy]
+dummy.txt
+
+[Service_Inst]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\dummy.sys
+
+[Strings]
+ManufacturerName="Dummy Manufacturer"
+DeviceName="Dummy Device"
+ServiceName="Dummy Service"
